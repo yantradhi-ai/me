@@ -1,0 +1,40 @@
+name: Sync uploaded photos
+
+# Upload pictures to assets/img/gallery/ (or a sub-folder per album) and
+# assets/img/profile/avatar.jpg / cover.jpg; this adds them to the data files.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/img/gallery/**"
+      - "assets/img/profile/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Add new photos to the data files
+        run: python scripts/sync_photos.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/gallery.json data/profile.json
+          git commit -m "Sync uploaded photos" || echo "No changes to commit"
+          git push
+
+      - name: Trigger GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on the next push"

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pradipta Pentha Behera</title>
   <meta name="description" content="Pradipta Pentha Behera: generative AI, agents, federated learning, distributed and high-performance computing.">
-  <meta name="theme-color" content="#0E0F0C">
+  <meta name="theme-color" content="#060A13">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pradipta Pentha Behera">
   <meta property="og:description" content="Pradipta Pentha Behera: generative AI, agents, federated learning, distributed and high-performance computing.">
@@ -22,8 +22,8 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="index.html" class="brand" aria-label="Home">
-        <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M10 0h20l-8 12H2z" fill="#C6F24E"/><path d="M18 14h20l-8 14H10z" fill="#C6F24E" opacity=".75"/></svg>
-        <span data-brand-name>Pradipta Behera</span>
+        <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M10 0h20l-8 12H2z" fill="#2EE6C5"/><path d="M18 14h20l-8 14H10z" fill="#2EE6C5" opacity=".75"/></svg>
+        <span data-brand-name>Pradipta</span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="index.html#work" aria-current="page">Work</a>
@@ -36,19 +36,85 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero wrap">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="sq" aria-hidden="true"></span><span id="hero-eyebrow">AI &amp; HPC Engineer</span></p>
-        <h1 class="hero-title" id="hero-headline">Building systems that learn at scale.</h1>
-        <p class="hero-sub" id="hero-tagline"></p>
-        <div class="hero-actions">
-          <a href="#work" class="btn-lime">Explore projects <span aria-hidden="true">↘</span></a>
+    <section class="story is-hero" id="profile" aria-label="Introduction">
+      <div class="story-media" id="pcard-cover" aria-hidden="true"><span class="pcard-cover-art"></span></div>
+      <div class="wrap story-inner">
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span><span id="hero-eyebrow">Applied Data &amp; AI Engineer</span></p>
+        <h1 class="story-name" data-full-name>Pradipta Pentha Behera</h1>
+        <p class="story-title" id="pcard-title"></p>
+        <div class="pcard-meta" id="pcard-meta"></div>
+        <div class="hero-actions story-actions">
+          <a href="#work" class="btn-lime">Explore projects <span class="btn-ico" aria-hidden="true">↘</span></a>
           <a href="about.html" class="btn-ghost">More about me</a>
         </div>
-        <p class="hero-now" id="hero-now"></p>
+        <div class="pcard-social" id="pcard-links"></div>
       </div>
-      <div class="hero-visual">
-        <svg id="stack" viewBox="0 0 860 640" role="img" aria-label="An exploded stack of four layers: agents, generative models, federated learning, and HPC compute."></svg>
+      <a class="scroll-cue" href="#glance" aria-label="Scroll to overview"><span></span></a>
+    </section>
+
+    <section class="wrap story-about">
+      <div class="pcard-avatar" id="pcard-avatar"><span id="pcard-initials">P</span></div>
+      <div class="story-about-text">
+        <p class="pcard-about" id="pcard-about"></p>
+        <a class="more-link" href="about.html">Full story <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="glance" id="glance">
+      <canvas class="glance-dots" id="glance-dots" aria-hidden="true"></canvas>
+      <div class="wrap hero-text">
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>At a glance</p>
+        <h2 class="hero-title" id="hero-headline">Building systems that learn at scale.</h2>
+        <p class="hero-sub" id="hero-tagline"></p>
+      </div>
+      <div class="device-wrap wrap">
+        <div class="device-glow" aria-hidden="true"></div>
+        <div class="device">
+          <div class="screen">
+            <div class="cc-bar">
+              <span class="cc-brand">
+                <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M10 0h20l-8 12H2z" fill="#2EE6C5"/><path d="M18 14h20l-8 14H10z" fill="#2EE6C5" opacity=".75"/></svg>
+                <span data-brand-name>Pradipta</span>
+              </span>
+              <nav class="cc-tabs" aria-label="Sections">
+                <a href="#main" class="on">Overview</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#recognition">Recognition</a><a href="#life">Life</a>
+              </nav>
+              <div class="cc-user">
+                <span class="cc-chip mono" id="cc-loc"></span>
+                <span class="cc-avatar" id="cc-avatar" aria-hidden="true">P</span>
+                <span class="cc-who"><b data-full-name>Pradipta Pentha Behera</b><small id="cc-role"></small></span>
+              </div>
+            </div>
+
+            <div class="cc-head">
+              <div>
+                <h2 class="cc-title">AI systems command center</h2>
+                <p class="cc-sub">Agents, models, private learning and compute. One coordinated stack.</p>
+              </div>
+              <span class="cc-chip cc-live mono">Live</span>
+            </div>
+
+            <div class="cc-grid">
+              <div class="cc-stats" id="cc-stats"></div>
+              <button class="cc-glow g1" id="cc-now" type="button">
+                <span class="cc-glow-top"><span>Now</span><span class="cc-arrow" aria-hidden="true">›</span></span>
+                <span class="cc-glow-text" id="cc-now-text"></span>
+              </button>
+              <button class="cc-glow g2" id="cc-featured" type="button" aria-haspopup="dialog">
+                <span class="cc-glow-top"><span>Featured</span><span class="cc-arrow" aria-hidden="true">›</span></span>
+                <span class="cc-glow-text" id="cc-featured-text"></span>
+              </button>
+              <div class="cc-panel cc-stack">
+                <div class="cc-panel-head"><span>Live stack</span><span class="cc-chip mono">4 layers</span></div>
+                <svg id="stack" viewBox="0 0 860 640" role="img" aria-label="An exploded stack of four layers: agents, generative models, federated learning, and HPC compute."></svg>
+              </div>
+              <div class="cc-panel cc-ship">
+                <div class="cc-panel-head"><span>Shipping now</span><a class="cc-chip mono" href="#work">All work</a></div>
+                <ul class="cc-list" id="cc-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

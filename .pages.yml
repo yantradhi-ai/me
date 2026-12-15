@@ -3,8 +3,12 @@
 # Every save is a Git commit -> GitHub Pages redeploys in about a minute.
 
 media:
-  input: assets/img/gallery
-  output: assets/img/gallery
+  - name: gallery
+    input: assets/img/gallery
+    output: assets/img/gallery
+  - name: profile
+    input: assets/img/profile
+    output: assets/img/profile
 
 content:
   - name: projects
@@ -94,6 +98,8 @@ content:
         label: Photo
         type: image
         required: true
+        options:
+          media: gallery
       - name: caption
         label: Caption
         type: string
@@ -302,15 +308,24 @@ content:
             label: One line
             type: text
       - name: facts
-        label: Key numbers (About section)
+        label: Key numbers (home page cards + About section; first 3 show on home)
         type: object
         list: true
         fields:
           - name: value
-            label: Number
+            label: Number (shown as typed, e.g. 3.5+ or 8)
             type: string
           - name: label
             label: Label
+            type: string
+          - name: note
+            label: Chip text under the number (home page card)
+            type: string
+          - name: link
+            label: Card link (e.g. about.html#experience or #work)
+            type: string
+          - name: since
+            label: Start date YYYY-MM-DD (optional; auto-counts years and overrides Number)
             type: string
       - name: email
         label: Email
@@ -331,5 +346,18 @@ content:
         label: Résumé URL or path (e.g. assets/img/resume.pdf)
         type: string
       - name: avatar
-        label: Photo
+        label: Profile photo (square; or just upload assets/img/profile/avatar.jpg)
         type: image
+        options:
+          media: profile
+      - name: cover
+        label: Cover banner (wide, ~1800x600; or upload assets/img/profile/cover.jpg)
+        type: image
+        options:
+          media: profile
+      - name: cover_position
+        label: Cover crop focus on wide screens (e.g. center, center 38%, top)
+        type: string
+      - name: cover_position_mobile
+        label: Cover crop focus on phones and the About photo (e.g. 68% center keeps you in frame)
+        type: string

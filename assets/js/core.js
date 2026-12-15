@@ -2,8 +2,8 @@
 // Page rendering lives in site.js. Content lives in /data/*.json.
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LIME = '198, 242, 78';
-const CREAM = '242, 238, 227';
+const LIME = '46, 230, 197'; // accent (teal)
+const CREAM = '226, 236, 246';
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '')
@@ -62,25 +62,25 @@ function buildStack(svg) {
     stops.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g));
   };
   grad('gGlass', [[0, 'rgba(255,255,255,.34)'], [1, 'rgba(255,255,255,.07)']]);
-  grad('gDark', [[0, '#3A3A33'], [1, '#191915']]);
-  grad('gLime', [[0, 'rgba(198,242,78,.62)'], [1, 'rgba(150,200,40,.28)']]);
-  grad('gMetal', [[0, '#55554D'], [0.5, '#2E2E29'], [1, '#1C1C19']]);
+  grad('gDark', [[0, '#2E3A52'], [1, '#111A2A']]);
+  grad('gLime', [[0, 'rgba(46,230,197,.62)'], [1, 'rgba(30,120,255,.32)']]);
+  grad('gMetal', [[0, '#44526C'], [0.5, '#232E44'], [1, '#141D2E']]);
   const glow = el('filter', { id: 'fGlow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
   el('feGaussianBlur', { stdDeviation: 5, result: 'b' }, glow);
   const merge = el('feMerge', {}, glow);
   el('feMergeNode', { in: 'b' }, merge); el('feMergeNode', { in: 'SourceGraphic' }, merge);
   const halo = el('radialGradient', { id: 'gHalo' }, defs);
-  el('stop', { offset: 0, 'stop-color': 'rgba(198,242,78,.42)' }, halo);
-  el('stop', { offset: 1, 'stop-color': 'rgba(198,242,78,0)' }, halo);
+  el('stop', { offset: 0, 'stop-color': 'rgba(46,210,220,.42)' }, halo);
+  el('stop', { offset: 1, 'stop-color': 'rgba(46,210,220,0)' }, halo);
 
   // Background halo behind the glowing layer
   el('ellipse', { cx: CX, cy: YS[2] + 20, rx: 360, ry: 220, fill: 'url(#gHalo)' }, svg);
 
   const STYLE = [
     { top: 'url(#gGlass)', left: 'rgba(255,255,255,.16)', right: 'rgba(255,255,255,.24)', edge: 'rgba(255,255,255,.55)' },
-    { top: 'url(#gDark)', left: '#16160F', right: '#25251F', edge: 'rgba(255,255,255,.18)' },
-    { top: 'url(#gLime)', left: 'rgba(170,215,55,.55)', right: 'rgba(198,242,78,.7)', edge: 'rgba(220,255,140,.9)' },
-    { top: 'url(#gMetal)', left: '#141412', right: '#24241F', edge: 'rgba(255,255,255,.22)' },
+    { top: 'url(#gDark)', left: '#0F1626', right: '#1A2438', edge: 'rgba(255,255,255,.18)' },
+    { top: 'url(#gLime)', left: 'rgba(28,150,170,.62)', right: 'rgba(46,230,197,.78)', edge: 'rgba(170,255,235,.9)' },
+    { top: 'url(#gMetal)', left: '#0E1524', right: '#192336', edge: 'rgba(255,255,255,.22)' },
   ];
 
   const anim = { waves: [], cells: [], packets: [], chips: [], dots: [] };
@@ -113,7 +113,7 @@ function buildStack(svg) {
     }
     // screws
     [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]].forEach(([u, v]) => {
-      const [x, y] = iso(cy, u, v); el('ellipse', { cx: x, cy: y, rx: 3.5, ry: 2, fill: '#0E0F0C' }, layerGroups[3].g);
+      const [x, y] = iso(cy, u, v); el('ellipse', { cx: x, cy: y, rx: 3.5, ry: 2, fill: '#060A13' }, layerGroups[3].g);
     });
   }
 
@@ -127,20 +127,20 @@ function buildStack(svg) {
       const p = iso(cy, u, v);
       const mid = iso(cy, u * 0.35 + Math.sin(ang) * 0.18, v * 0.35 - Math.cos(ang) * 0.18);
       const d = `M${p[0]},${p[1]} Q${mid[0]},${mid[1]} ${center[0]},${center[1]}`;
-      el('path', { d, fill: 'none', stroke: 'rgba(240,255,190,.55)', 'stroke-width': 1.4 }, content);
-      const vein = el('path', { d, fill: 'none', stroke: 'rgba(255,255,230,.95)', 'stroke-width': 1.6, class: 'vein', style: `animation-delay:${-k * 0.23}s` }, content);
+      el('path', { d, fill: 'none', stroke: 'rgba(200,255,240,.55)', 'stroke-width': 1.4 }, content);
+      const vein = el('path', { d, fill: 'none', stroke: 'rgba(230,255,250,.95)', 'stroke-width': 1.6, class: 'vein', style: `animation-delay:${-k * 0.23}s` }, content);
       // branches like roots
       for (let br = 0; br < 2; br++) {
         const q = iso(cy, u * (1.05 + br * 0.08) + (br ? 0.12 : -0.12), v * (1.05 + br * 0.08) + (br ? -0.12 : 0.12));
-        el('path', { d: `M${p[0]},${p[1]} L${q[0]},${q[1]}`, stroke: 'rgba(240,255,190,.45)', 'stroke-width': 1 }, content);
+        el('path', { d: `M${p[0]},${p[1]} L${q[0]},${q[1]}`, stroke: 'rgba(200,255,240,.45)', 'stroke-width': 1 }, content);
       }
-      el('circle', { cx: p[0], cy: p[1], r: 4.5, fill: '#F5FFD6' }, content);
+      el('circle', { cx: p[0], cy: p[1], r: 4.5, fill: '#D9FFF6' }, content);
       const pk = el('circle', { r: 3.2, fill: '#FFFFFF' }, content);
       anim.packets.push({ path: vein, el: pk, off: k / N });
     }
     // aggregator (hexagon)
     const hex = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; hex.push([center[0] + Math.cos(a) * 14, center[1] + Math.sin(a) * 8]); }
-    el('polygon', { points: pts(hex), fill: '#F7FFE0', stroke: '#FFFFFF', 'stroke-width': 1 }, content);
+    el('polygon', { points: pts(hex), fill: '#ECFFFA', stroke: '#FFFFFF', 'stroke-width': 1 }, content);
   }
 
   // Layer 2: generative models — chips on a board
@@ -150,9 +150,9 @@ function buildStack(svg) {
       const hh = 7;
       const a = iso(cy, u, v), b = iso(cy, u + su, v), c = iso(cy, u + su, v + sv), d = iso(cy, u, v + sv);
       const up = (p) => [p[0], p[1] - hh];
-      el('polygon', { points: pts([d, c, up(c), up(d)]), fill: '#121210' }, content);
-      el('polygon', { points: pts([c, b, up(b), up(c)]), fill: '#1E1E1A' }, content);
-      const top = el('polygon', { points: pts([up(a), up(b), up(c), up(d)]), fill: idx === 4 ? `rgba(${LIME},.9)` : '#45453D', stroke: 'rgba(255,255,255,.2)', 'stroke-width': .6 }, content);
+      el('polygon', { points: pts([d, c, up(c), up(d)]), fill: '#0C1322' }, content);
+      el('polygon', { points: pts([c, b, up(b), up(c)]), fill: '#172033' }, content);
+      const top = el('polygon', { points: pts([up(a), up(b), up(c), up(d)]), fill: idx === 4 ? `rgba(${LIME},.9)` : '#36445E', stroke: 'rgba(255,255,255,.2)', 'stroke-width': .6 }, content);
       if (idx === 4) anim.chips.push(top);
       // traces
       const t0 = iso(cy, u + su / 2, v + sv), t1 = iso(cy, u + su / 2, Math.min(1, v + sv + 0.25));
@@ -173,7 +173,7 @@ function buildStack(svg) {
       const [x, y1] = iso(YS[lower], u, v); const y0 = iso(YS[upper], u, v)[1];
       el('line', { x1: x, y1, x2: x, y2: y0, stroke: `rgba(${LIME},.55)`, 'stroke-width': 1.2 }, svg);
       el('circle', { cx: x, cy: y1, r: 2.5, fill: `rgb(${LIME})` }, svg);
-      const dot = el('circle', { cx: x, cy: y1, r: 2.2, fill: '#F2FFD0' }, svg);
+      const dot = el('circle', { cx: x, cy: y1, r: 2.2, fill: '#CFFFF3' }, svg);
       anim.dots.push({ el: dot, x, y0, y1, off: (idx * 0.27 + lower * 0.13) % 1 });
     });
   }
@@ -295,8 +295,8 @@ const VIZ = {
       g.addColorStop(0, `rgba(${LIME},.9)`); g.addColorStop(1, `rgba(${LIME},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], 12, 0, 7); ctx.fill();
     });
-    const box = ([x, y]) => { ctx.fillStyle = '#151612'; ctx.strokeStyle = `rgb(${LIME})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(x - 11, y - 11, 22, 22, 4); ctx.fill(); ctx.stroke(); };
-    const dot = ([x, y], fill) => { ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = fill ? `rgb(${LIME})` : '#151612'; ctx.fill(); ctx.strokeStyle = `rgb(${LIME})`; ctx.stroke(); };
+    const box = ([x, y]) => { ctx.fillStyle = '#0E1626'; ctx.strokeStyle = `rgb(${LIME})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(x - 11, y - 11, 22, 22, 4); ctx.fill(); ctx.stroke(); };
+    const dot = ([x, y], fill) => { ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = fill ? `rgb(${LIME})` : '#0E1626'; ctx.fill(); ctx.strokeStyle = `rgb(${LIME})`; ctx.stroke(); };
     dot(root, true); box(hub); mids.forEach(box); leaves.forEach(([, l]) => dot(l, false));
   },
 
@@ -314,7 +314,7 @@ const VIZ = {
       const px = x + (cx - x) * q, py = y + (cy - y) * q;
       ctx.fillStyle = ph < 0.5 ? `rgba(${CREAM},.95)` : `rgba(${LIME},.95)`;
       ctx.beginPath(); ctx.arc(px, py, 2.6, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = '#151612'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = '#0E1626'; ctx.fill();
       ctx.strokeStyle = ph > 0.9 || ph < 0.05 ? `rgb(${LIME})` : `rgba(${CREAM},.8)`; ctx.lineWidth = 1.5; ctx.stroke();
     }
     const pulse = ph > 0.45 && ph < 0.6 ? Math.sin(((ph - 0.45) / 0.15) * Math.PI) : 0;

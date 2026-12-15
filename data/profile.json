@@ -2,7 +2,7 @@
   "name": "Pradipta Pentha Behera",
   "short_name": "Pradipta",
   "title": "Cloud Engineer · AI | Oracle LIFT",
-  "eyebrow": "AI & HPC Engineer",
+  "eyebrow": "Applied Data & AI Engineer",
   "headline": "Building systems that learn at scale.",
   "tagline": "I design generative AI systems, the agents that run them, and the distributed compute underneath.",
   "location": "Bengaluru, India",
@@ -14,18 +14,28 @@
   "orcid": "https://orcid.org/0009-0009-2812-9176",
   "resume": "",
   "avatar": "",
+  "cover": "assets/img/profile/cover.jpeg",
+  "cover_position": "center 38%",
+  "cover_position_mobile": "68% center",
   "facts": [
     {
-      "value": "3+",
-      "label": "Years building AI systems"
-    },
-    {
-      "value": "15",
-      "label": "Projects shipped or in progress"
+      "value": "3.5+",
+      "since": "2023-05-01",
+      "label": "Years of experience",
+      "note": "Oracle LIFT · AI",
+      "link": "about.html#experience"
     },
     {
       "value": "8",
-      "label": "Engineers led on InSightAI"
+      "label": "Customers served",
+      "note": "Enterprise GenAI on OCI",
+      "link": "#work"
+    },
+    {
+      "value": "8",
+      "label": "Leading teams across verticals",
+      "note": "Successful delivery",
+      "link": "about.html#experience"
     }
   ],
   "medium": "",

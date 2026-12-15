@@ -28,6 +28,17 @@ data/                    ← ALL content
 scripts/add_entry.py     used by that action
 ```
 
+## Photos: just upload them
+
+| Folder | What goes there |
+|---|---|
+| `assets/img/profile/` | `avatar.jpg` (your profile photo) and `cover.jpg` (wide banner) for the home profile card |
+| `assets/img/gallery/` | Gallery photos. A sub-folder becomes an album, e.g. `gallery/Trips/goa-2024.jpg` |
+
+Upload on GitHub (**Add file → Upload files**) and push. The **Sync uploaded photos** action
+(`.github/workflows/sync-photos.yml`) adds them to `data/gallery.json` / `data/profile.json` within a minute.
+Working locally, run `python scripts/sync_photos.py`. Each folder has a README with sizes and tips.
+
 ## 1. Put it online (5 minutes)
 
 1. Create a **public** GitHub repo named `PradiptaBehera8558.github.io`

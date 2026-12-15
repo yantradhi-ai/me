@@ -55,8 +55,7 @@ function linkButtons(p) {
 
 function renderShared(p) {
   if (!p) return;
-  const words = (p.name || '').split(/\s+/).filter(Boolean);
-  const short = words.length > 2 ? `${words[0]} ${words[words.length - 1]}` : p.name;
+  const short = p.short_name || (p.name || '').split(/\s+/)[0] || 'Pradipta';
   document.querySelectorAll('[data-brand-name]').forEach((e) => { e.textContent = short; });
   document.querySelectorAll('[data-full-name]').forEach((e) => { e.textContent = p.name; });
   const cl = $('contact-links'); if (cl) cl.innerHTML = linkButtons(p);
@@ -71,10 +70,10 @@ function renderHome(d) {
   if (p.eyebrow) $('hero-eyebrow').textContent = p.eyebrow;
   if (p.headline) $('hero-headline').textContent = p.headline;
   $('hero-tagline').textContent = p.tagline || '';
-  $('hero-now').textContent = p.currently ? `Now: ${p.currently}` : '';
   document.title = `${p.name || 'Portfolio'}${p.title ? ': ' + p.title : ''}`;
 
   renderProjects(d.projects);
+  renderConsole(d);
 
   // Writing teaser: three newest articles
   const arts = (d.articles || []).slice().sort(byDateDesc).slice(0, 3);
@@ -96,6 +95,134 @@ function renderHome(d) {
       <img src="${safeUrl(ph.src)}" alt="${esc(ph.caption || ph.album || 'Photo')}" loading="lazy">
       <span class="strip-cap">${esc(ph.album || '')}</span>
     </a>`).join('') || emptyState('Photos you add will appear here.');
+}
+
+/* ---------------- HOME: hero "command center" console ---------------- */
+
+// Dot-matrix sparkline (columns of dots, rising toward "now"), seeded so it is stable.
+function dotChart(seed, cols = 26, rows = 7) {
+  const r = rng(seed);
+  const W = cols * 9, H = rows * 7;
+  let dots = '';
+  for (let c = 0; c < cols; c++) {
+    const trend = 0.25 + 0.75 * (c / (cols - 1));
+    const n = Math.max(1, Math.round(rows * Math.min(1, trend * (0.55 + r() * 0.6))));
+    const hot = c >= cols / 2;
+    for (let k = 0; k < rows; k++) {
+      const on = k < n;
+      const op = on ? (hot ? 0.95 : 0.5) : 0.1;
+      dots += `<circle cx="${c * 9 + 3}" cy="${H - k * 7 - 3}" r="1.7" fill="${on && hot ? '#6BF2DB' : '#fff'}" opacity="${op}"/>`;
+    }
+  }
+  return `<svg class="cc-dots" viewBox="0 0 ${W} ${H}" aria-hidden="true">${dots}</svg>`;
+}
+
+// A fact with "since": "YYYY-MM-DD" shows whole + half years elapsed (e.g. 3.5+), so it stays current.
+function factValue(f) {
+  const start = f && f.since ? new Date(f.since) : null;
+  if (!start || isNaN(start)) return f ? f.value : '';
+  const years = (Date.now() - start.getTime()) / (365.25 * 24 * 3600 * 1000);
+  const v = Math.floor(years * 2) / 2;
+  return `${v % 1 ? v.toFixed(1) : v}+`;
+}
+
+const initials = (name) => {
+  const w = String(name || 'P').split(/\s+/).filter(Boolean);
+  return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+};
+
+// Home "story" band: full-width cover photo with your name over it, then photo + about.
+// Images come from assets/img/profile/ (linked into profile.json by scripts/sync_photos.py);
+// without them it falls back to gradient art + initials.
+function renderProfileCard(p) {
+  const media = $('pcard-cover'); if (!media) return;
+  const coverSrc = safeUrl(p.cover), avatarSrc = safeUrl(p.avatar);
+  if (coverSrc) {
+    media.classList.add('has-img');
+    media.style.setProperty('--pos', p.cover_position || 'center');
+    media.style.setProperty('--pos-m', p.cover_position_mobile || '68% center');
+    media.insertAdjacentHTML('afterbegin', `<img src="${coverSrc}" alt="" decoding="async">`);
+    if (!REDUCED) {
+      // gentle parallax: the photo drifts slower than the page
+      const band = $('profile');
+      let queued = false;
+      const move = () => {
+        queued = false;
+        const r = band.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const off = (r.top + r.height / 2 - window.innerHeight / 2) * -0.08;
+        media.style.setProperty('--py', `${off.toFixed(1)}px`);
+      };
+      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+      move();
+    }
+  }
+  const av = $('pcard-avatar');
+  if (avatarSrc) av.innerHTML = `<img src="${avatarSrc}" alt="${esc(p.name || 'Profile photo')}">`;
+  else $('pcard-initials').textContent = initials(p.name);
+  $('pcard-title').textContent = p.title || '';
+  $('pcard-about').textContent = p.about || '';
+  const chips = [p.location && `<span class="cc-chip mono">⌖ ${esc(p.location)}</span>`,
+    p.currently && `<span class="cc-chip mono pcard-now">${esc(p.currently)}</span>`].filter(Boolean);
+  $('pcard-meta').innerHTML = chips.join('');
+  $('pcard-links').innerHTML = linkButtons(p);
+}
+
+function renderConsole(d) {
+  const p = d.profile || {};
+  const loc = $('cc-loc'); if (loc) loc.textContent = p.location || '';
+  const role = $('cc-role'); if (role) role.textContent = p.title || '';
+  const av = $('cc-avatar');
+  if (av) {
+    if (safeUrl(p.avatar)) av.innerHTML = `<img src="${safeUrl(p.avatar)}" alt="">`;
+    else av.textContent = initials(p.name);
+  }
+  renderProfileCard(p);
+
+  // Stat cards: first three of profile.facts. Everything shown comes from the data:
+  // value, label, note (the chip), link (where the card goes) and since (auto-counts years).
+  const facts = (p.facts || []).slice(0, 3);
+  $('cc-stats').innerHTML = facts.map((f, i) => `
+    <a class="cc-stat" href="${safeUrl(f.link) || 'about.html'}">
+      <span class="cc-stat-top"><span>${esc(f.label)}</span><span class="cc-arrow" aria-hidden="true">›</span></span>
+      <b class="cc-val">${esc(factValue(f))}</b>
+      ${f.note ? `<span class="cc-chip mono">↑ ${esc(f.note)}</span>` : ''}
+      ${dotChart(f.label + i)}
+      <span class="cc-axis mono"><span>Then</span><span>Now</span></span>
+    </a>`).join('');
+
+  // Glow cards: what's happening now + the lead featured project
+  $('cc-now-text').textContent = p.currently || p.tagline || '';
+  $('cc-now').addEventListener('click', () => { location.href = 'about.html'; });
+  const feat = allProjects.find((x) => x.featured) || allProjects[0];
+  if (feat) {
+    $('cc-featured-text').textContent = feat.title;
+    $('cc-featured').addEventListener('click', () => openProject(feat));
+  } else $('cc-featured').hidden = true;
+
+  // Shipping now: top projects, click to open details
+  const top = allProjects.slice(0, 5);
+  const list = $('cc-list');
+  list.innerHTML = top.map((x) => `
+    <li><button type="button" data-idx="${allProjects.indexOf(x)}">
+      <span class="cc-li-dot s-${slug(x.status)}" aria-hidden="true"></span>
+      <span class="cc-li-main"><b>${esc(x.title)}</b><small>${esc(x.category || '')}${x.year ? ' · ' + esc(x.year) : ''}</small></span>
+      <span class="cc-li-status mono">${esc(x.status || '')}</span>
+    </button></li>`).join('');
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-idx]'); if (b) openProject(allProjects[Number(b.dataset.idx)]);
+  });
+
+  // Tabs reflect the section in view
+  const tabs = [...document.querySelectorAll('.cc-tabs a')];
+  const ids = ['work', 'writing', 'recognition', 'life'];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      tabs.forEach((t) => t.classList.toggle('on', t.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach((id) => { const el = $(id); if (el) io.observe(el); });
+  }
 }
 
 function renderProjects(items) {
@@ -248,13 +375,15 @@ function renderGallery(d) {
 function renderAbout(d) {
   const p = d.profile || {};
   const avatar = safeUrl(p.avatar);
+  const cover = safeUrl(p.cover);
   if (avatar) $('about-portrait').innerHTML = `<img src="${avatar}" alt="${esc(p.name)}">`;
+  else if (cover) $('about-portrait').innerHTML = `<img src="${cover}" alt="${esc(p.name)}" style="object-position:${esc(p.cover_position_mobile || '68% center')}">`;
   else attachViz($('about-viz'), 'fed', 'about');
   $('about-tagline').textContent = p.tagline || '';
 
   const bio = p.bio_long || p.about || '';
   $('bio').innerHTML = String(bio).split(/\n\s*\n/).filter(Boolean).map((para) => `<p>${esc(para)}</p>`).join('');
-  $('facts').innerHTML = (p.facts || []).map((f) => `<div class="fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('');
+  $('facts').innerHTML = (p.facts || []).map((f) => `<div class="fact"><b>${esc(factValue(f))}</b><span>${esc(f.label)}</span></div>`).join('');
 
   $('experience-list').innerHTML = (d.experience || []).map((e) => {
     const current = !e.end || /present/i.test(e.end);
@@ -313,7 +442,66 @@ function setupChrome() {
   document.querySelectorAll('canvas[data-viz]').forEach((c) => attachViz(c, c.dataset.viz, PAGE));
 }
 
+/* ---------------- "At a glance" backdrop: 3D dotted wave landscape ---------------- */
+
+function buildDotField(c) {
+  if (!c) return;
+  const host = c.parentElement;
+  const ctx = c.getContext('2d');
+  const COLS = 110, ROWS = 46, SP = 38, Z0 = 60, F = 560, CAM = 150;
+  let w = 0, h = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, visible = false;
+
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = host.clientWidth; h = host.clientHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  function draw(t) {
+    mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
+    ctx.clearRect(0, 0, w, h);
+    const horizon = Math.min(h * 0.3, 420) + my * 20;
+    const yaw = mx * 0.22, cs = Math.cos(yaw), sn = Math.sin(yaw);
+    const zMax = Z0 + ROWS * SP;
+    const scale = Math.max(1, h / 900);                    // tall sections: lift the camera
+    for (let r = ROWS - 1; r >= 0; r--) {
+      const z = Z0 + r * SP - ((t * 18) % SP);
+      for (let col = 0; col < COLS; col++) {
+        const x = (col - (COLS - 1) / 2) * SP;
+        const y = Math.sin(x * 0.009 + t * 0.7) * 26 + Math.cos(z * 0.012 - t * 0.5) * 30 + Math.sin((x + z) * 0.006 + t * 0.35) * 18;
+        const xr = x * cs - z * sn, zr = x * sn + z * cs;
+        if (zr < 20) continue;
+        const k = F / zr;
+        const sx = w / 2 + xr * k, sy = horizon + (CAM * scale - y) * k;
+        if (sx < -4 || sx > w + 4 || sy < -4 || sy > h + 4) continue;
+        const depth = 1 - zr / zMax;
+        const crest = (y + 74) / 148;
+        const a = Math.max(0, Math.min(1, depth * 1.3)) * (0.16 + crest * 0.5) * Math.min(1, (zr - 20) / 120);
+        if (a < 0.02) continue;
+        const s = Math.max(0.6, Math.min(2.4, k * 2.2));
+        ctx.fillStyle = crest > 0.62 ? `rgba(110,245,220,${a.toFixed(3)})` : `rgba(80,150,255,${(a * 0.8).toFixed(3)})`;
+        ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
+      }
+    }
+  }
+
+  const loop = (now) => { draw(now / 1000); raf = visible ? requestAnimationFrame(loop) : 0; };
+  new ResizeObserver(() => { size(); if (REDUCED || !visible) draw(4); }).observe(host);
+  if (REDUCED) return;
+  window.addEventListener('pointermove', (e) => {
+    tmx = e.clientX / window.innerWidth - 0.5;
+    tmy = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+  // only animate while the section is on screen
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting && !document.hidden;
+    if (visible && !raf) raf = requestAnimationFrame(loop);
+  }).observe(host);
+}
+
 (async function boot() {
+  buildDotField($('glance-dots'));
   setupChrome();
   const stack = $('stack'); if (stack) buildStack(stack);
   if (!REDUCED) requestAnimationFrame(vizLoop);
