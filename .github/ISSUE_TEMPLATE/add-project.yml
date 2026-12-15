@@ -1,0 +1,61 @@
+name: Add a project to the site
+description: Fill this in and the project appears on the portfolio automatically.
+title: "Add project: "
+labels: ["add-project"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: ["Document AI", "RAG", "LLM Evaluation", "LLMs", "Agents", "Research", "HPC", "Classical ML", "Cloud", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: ["Production", "In progress", "Prototype", "Research", "Concept", "Archived"]
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: "2026"
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: highlights
+    attributes:
+      label: Highlights
+      description: One per line.
+  - type: input
+    id: tech
+    attributes:
+      label: Tech stack
+      description: Comma-separated, e.g. Python, FastAPI, OCI
+  - type: input
+    id: link
+    attributes:
+      label: Live / demo URL
+  - type: input
+    id: repo
+    attributes:
+      label: Code repository URL
+  - type: checkboxes
+    id: featured
+    attributes:
+      label: Options
+      options:
+        - label: Featured

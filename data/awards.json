@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Award or recognition title",
+    "issuer": "Organisation that gave it",
+    "year": "2026",
+    "description": "One line on what it was for. Replace this sample in the admin panel.",
+    "link": "",
+    "sample": true
+  },
+  {
+    "title": "Hackathon, scholarship or team award",
+    "issuer": "Organisation",
+    "year": "2025",
+    "description": "Replace this sample, or delete it if you don't need it.",
+    "link": "",
+    "sample": true
+  }
+]

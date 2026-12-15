@@ -1,0 +1,51 @@
+{
+  "name": "Pradipta Pentha Behera",
+  "short_name": "Pradipta",
+  "title": "Cloud Engineer · AI | Oracle LIFT",
+  "eyebrow": "AI & HPC Engineer",
+  "headline": "Building systems that learn at scale.",
+  "tagline": "I design generative AI systems, the agents that run them, and the distributed compute underneath.",
+  "location": "Bengaluru, India",
+  "currently": "Moving into Oracle's Performance Intensive Workloads & HPC vertical",
+  "about": "I'm a Cloud Engineer on the AI team of Oracle LIFT (Presales), where I design and ship GenAI solutions that run on Oracle Cloud Infrastructure. My work spans event-driven document extraction, retrieval-augmented generation, and the tooling that measures whether AI systems actually work. Before Oracle, I led a team of 8 building an enterprise RAG platform and worked on a privacy-preserving AI framework under India's IndiaAI Mission. I'm finishing an M.Tech in AI & ML at BITS Pilani, with a dissertation on federated learning, differential privacy and explainability. Long term, I want to work as an applied research scientist where AI meets science.",
+  "email": "your.email@example.com",
+  "linkedin": "https://www.linkedin.com/in/pradiptapenthabehera",
+  "github": "https://github.com/PradiptaBehera8558",
+  "orcid": "https://orcid.org/0009-0009-2812-9176",
+  "resume": "",
+  "avatar": "",
+  "facts": [
+    {
+      "value": "3+",
+      "label": "Years building AI systems"
+    },
+    {
+      "value": "15",
+      "label": "Projects shipped or in progress"
+    },
+    {
+      "value": "8",
+      "label": "Engineers led on InSightAI"
+    }
+  ],
+  "medium": "",
+  "bio_long": "I'm a Cloud Engineer on the AI team of Oracle LIFT, part of Oracle's presales organisation. I design and ship generative AI solutions on Oracle Cloud Infrastructure for enterprise customers across EMEA: event-driven document extraction, retrieval-augmented generation, and the evaluation tooling that tells us whether an AI system is actually good enough to go live.\n\nBefore Oracle, I spent two years at Mindgraph Technologies in Bhubaneswar. I led a team of 8 building InSightAI, a RAG platform over a Snowflake data warehouse, and worked on a privacy-preserving AI framework for MeitY under the IndiaAI Mission, covering federated learning, differential privacy, knowledge distillation, split computing and trusted execution environments.\n\nAlongside work, I'm completing an M.Tech in AI & ML at BITS Pilani. My dissertation builds a privacy-preserving and explainable federated learning framework for collaborative healthcare analytics. I'm now moving into Oracle's Performance Intensive Workloads and HPC vertical, learning cluster computing from the ground up through hands-on proofs of concept.\n\nLong term, I want to work as an applied research scientist in an industry R&D lab or a national science organisation, where AI meets real scientific and strategic problems.",
+  "interests": [
+    {
+      "title": "Macroeconomics",
+      "note": "Studying macro in depth to build an AI agent that analyses, diagnoses and prescribes."
+    },
+    {
+      "title": "Home robotics",
+      "note": "Designing a home-cleaning robot assistant that speaks Odia, as part of a smart home."
+    },
+    {
+      "title": "LLM security",
+      "note": "Planning a research framework for prompt injection and other attacks on language models."
+    },
+    {
+      "title": "Teaching notes",
+      "note": "Writing faculty-style notes that run from data structures to transformers and vision-language models."
+    }
+  ]
+}

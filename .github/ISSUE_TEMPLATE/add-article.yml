@@ -1,0 +1,40 @@
+name: Add an article to the site
+description: Link a LinkedIn, Medium, Oracle Blogs or other article. It appears on the Writing page automatically.
+title: "Add article: "
+labels: ["add-article"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Article URL
+      placeholder: https://www.linkedin.com/pulse/...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: ["LinkedIn", "Medium", "Oracle Blogs", "Dev.to", "Substack", "Personal blog", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Published on
+      placeholder: "2026-12-15"
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated, e.g. RAG, OCI, Evaluation

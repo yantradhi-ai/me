@@ -1,0 +1,232 @@
+[
+  {
+    "title": "Event-Driven Document Extraction Platform",
+    "category": "Document AI",
+    "status": "Production",
+    "year": "2026",
+    "featured": true,
+    "summary": "A schema-driven platform that turns invoices and business documents into structured JSON at scale, packaged as a reusable solution pack.",
+    "highlights": [
+      "Event-driven pipeline on streams and queues; deployable on OKE or a single VM",
+      "New document types added by schema, not code",
+      "Evaluated on 37 layouts: 25 invoice layouts in 6 languages plus 12 non-invoice formats",
+      "Served by a 27B open-weight model on an OCI Dedicated AI Cluster"
+    ],
+    "tech": ["Python", "OCI Streaming", "OCI Queue", "OKE", "OCI Generative AI", "JSON Schema"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "AI Test Harness",
+    "category": "LLM Evaluation",
+    "status": "Production",
+    "year": "2026",
+    "featured": true,
+    "summary": "A pip-installable SDK that benchmarks AI endpoints (RAG and NL2SQL) against a test set and explains the results to business and technical audiences.",
+    "highlights": [
+      "Generates test sets, runs them against a chat API and scores the answers",
+      "Metrics: faithfulness, answer correctness, completeness, citation precision, correct-abstention rate",
+      "Every run produces a customer report, a developer report and an audit workbook",
+      "Ships as an offline bundle with SQLite background jobs for private customer VMs"
+    ],
+    "tech": ["Python", "FastAPI", "Streamlit", "SQLite", "OCI Generative AI", "pandas"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "RAGOps Framework",
+    "category": "RAG",
+    "status": "Production",
+    "year": "2025",
+    "featured": true,
+    "summary": "An end-to-end RAG framework on Oracle Cloud built with zero LangChain dependency.",
+    "highlights": [
+      "Oracle vector store on the raw oracledb SDK with HNSW/IVF index builders and NumPy MMR search",
+      "Chunking factory with 20 strategies (Strategy, Registry, Factory and Template Method patterns)",
+      "Provider-aware LLM client for Cohere and generic models on OCI",
+      "Queue-driven workers; database tables are the single source of truth for model metadata"
+    ],
+    "tech": ["Python", "Oracle AI Database", "OCI Queue", "OCI Generative AI", "NumPy"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Privacy-Preserving Federated MoE (M.Tech Dissertation)",
+    "category": "Research",
+    "status": "Research",
+    "year": "2026",
+    "featured": true,
+    "summary": "A privacy-preserving and explainable distributed AI framework for collaborative healthcare analytics.",
+    "highlights": [
+      "Three text experts (empathy, emotion, severity) combined by a gated Mixture-of-Experts fusion head",
+      "Only the fusion head is federated across simulated hospital clients; experts stay frozen",
+      "Client-level clipping + Gaussian noise (differential privacy) before X25519 secure-aggregation masking",
+      "FedProx for non-IID clients; runs on a CPU-only OCI Kubernetes cluster"
+    ],
+    "tech": ["PyTorch", "DeBERTa-v3", "Federated Learning", "Differential Privacy", "Kubernetes", "FastAPI"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Trade Analytics Enterprise Search",
+    "category": "RAG",
+    "status": "In progress",
+    "year": "2026",
+    "featured": true,
+    "summary": "A self-hosted RAG backend for trade agreements, running fully on local models.",
+    "highlights": [
+      "Ingestion and retrieval validated end-to-end on India-Japan CEPA treaty documents",
+      "50-question evaluation set covering multi-hop and hallucination-resistance tiers",
+      "Local embedding and LLM inference with Nemotron models via llama-cpp-python",
+      "Adding an NL2SQL analytics chatbot over trade and macro data"
+    ],
+    "tech": ["FastAPI", "PostgreSQL", "MongoDB", "MinIO", "Qdrant", "llama.cpp"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Monte Carlo Risk Engine on OCI Slurm",
+    "category": "HPC",
+    "status": "In progress",
+    "year": "2026",
+    "featured": false,
+    "summary": "First of a series of HPC proofs of concept: a Monte Carlo risk engine running on a Slurm cluster in OCI.",
+    "highlights": [
+      "6-node Slurm cluster in OCI Chicago region",
+      "Part of a structured learning plan across cluster setup, schedulers, parallel storage and MPI"
+    ],
+    "tech": ["Slurm", "OCI HPC", "Python", "Linux"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "GraphRAG on Oracle AI Database 26ai",
+    "category": "RAG",
+    "status": "Prototype",
+    "year": "2025",
+    "featured": false,
+    "summary": "Graph-aware retrieval combining SQL property graphs with AI Vector Search over a full trade treaty.",
+    "highlights": [
+      "Whole India-Japan CEPA (all chapters and annexes) modelled as a property graph",
+      "Zero-LangChain implementation"
+    ],
+    "tech": ["Oracle AI Database 26ai", "SQL Property Graphs", "AI Vector Search", "Python"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "CEPA Knowledge Graph",
+    "category": "RAG",
+    "status": "Prototype",
+    "year": "2025",
+    "featured": false,
+    "summary": "A Neo4j knowledge graph built from India-Japan CEPA documents for relational retrieval.",
+    "highlights": ["Entity and relationship extraction from legal treaty text"],
+    "tech": ["Neo4j", "Cypher", "Python"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "FTA Legal Language Model",
+    "category": "LLMs",
+    "status": "In progress",
+    "year": "2026",
+    "featured": false,
+    "summary": "A small language model specialised in India's free trade agreements.",
+    "highlights": [
+      "Fine-tuned Nemotron-Mini-4B-Instruct on a 4 GB laptop GPU",
+      "Building a from-scratch SLM with its own tokenizer across all of India's FTAs",
+      "Ternary (BitNet-style) quantization-aware training planned"
+    ],
+    "tech": ["PyTorch", "Hugging Face", "Google Colab", "Tokenizers"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Currency Analyzer Micro-Agent",
+    "category": "Agents",
+    "status": "In progress",
+    "year": "2026",
+    "featured": false,
+    "summary": "An on-demand agent that analyses pressure on the Indian rupee, exposed as an MCP server.",
+    "highlights": [
+      "Descriptive, diagnostic, predictive and prescriptive forex analysis",
+      "Grounded in economic equations and credible public data sources"
+    ],
+    "tech": ["Python", "MCP", "pandas"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Intent Router",
+    "category": "Classical ML",
+    "status": "Prototype",
+    "year": "2025",
+    "featured": false,
+    "summary": "A lightweight query classifier that replaces LLM calls for intent and language detection in RAG pipelines.",
+    "highlights": ["Hybrid TF-IDF + embedding features", "Cuts latency and cost before retrieval"],
+    "tech": ["scikit-learn", "Embeddings", "Python"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "DLens",
+    "category": "Classical ML",
+    "status": "Concept",
+    "year": "2025",
+    "featured": false,
+    "summary": "A database-to-ML-readiness tool: suggests use cases and targets from a schema, then builds the dataset.",
+    "highlights": [
+      "GenAI proposes use cases; a classical-statistics layer (leakage, balance, cardinality, correlation) gates every suggestion",
+      "Profiling, feature engineering and preprocessing recommendations"
+    ],
+    "tech": ["Python", "Statistics", "GenAI"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "RAG Evaluation Framework",
+    "category": "LLM Evaluation",
+    "status": "Archived",
+    "year": "2025",
+    "featured": false,
+    "summary": "Ragas-aligned evaluators for faithfulness, context precision/recall, answer relevance and accuracy.",
+    "highlights": [
+      "Multi-step evaluator pipelines with structured Pydantic outputs",
+      "Metric registry and factory, later reused by the AI Test Harness"
+    ],
+    "tech": ["Python", "Pydantic", "OCI Generative AI"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "InSightAI",
+    "category": "RAG",
+    "status": "Production",
+    "year": "2024",
+    "featured": false,
+    "summary": "An enterprise RAG platform over a Snowflake data warehouse for a telecom use case (Mindgraph).",
+    "highlights": [
+      "Led a team of 8",
+      "Embedding model deployed on AWS SageMaker; built with LlamaIndex"
+    ],
+    "tech": ["LlamaIndex", "Snowflake", "AWS SageMaker", "Python"],
+    "link": "",
+    "repo": ""
+  },
+  {
+    "title": "Privacy-Preserving AI Framework (IndiaAI Mission)",
+    "category": "Research",
+    "status": "Research",
+    "year": "2024",
+    "featured": false,
+    "summary": "A framework for privacy-preserving AI developed for MeitY under the IndiaAI Mission (Mindgraph).",
+    "highlights": [
+      "Federated learning, differential privacy, knowledge distillation",
+      "Split computing and trusted execution environments"
+    ],
+    "tech": ["Federated Learning", "Differential Privacy", "TEE", "PyTorch"],
+    "link": "",
+    "repo": ""
+  }
+]

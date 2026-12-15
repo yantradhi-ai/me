@@ -1,0 +1,26 @@
+[
+  {
+    "group": "GenAI & LLMs",
+    "items": ["RAG", "Agentic systems", "MCP", "LLM evaluation", "Document AI", "Fine-tuning (SFT)", "Quantization / QAT", "NL2SQL"]
+  },
+  {
+    "group": "ML & Research",
+    "items": ["PyTorch", "Federated learning", "Differential privacy", "Mixture of Experts", "Explainability", "scikit-learn", "Statistics"]
+  },
+  {
+    "group": "Oracle Cloud",
+    "items": ["OCI Generative AI", "Dedicated AI Clusters", "Oracle AI Database 26ai", "AI Vector Search", "OKE", "OCI Streaming & Queue", "Object Storage", "Oracle APEX", "Landing Zones"]
+  },
+  {
+    "group": "HPC",
+    "items": ["Slurm", "OCI HPC clusters", "Monte Carlo workloads"]
+  },
+  {
+    "group": "Backend & Data",
+    "items": ["Python", "FastAPI", "Streamlit", "PostgreSQL", "MongoDB", "Qdrant", "Neo4j", "MinIO", "Snowflake", "pandas"]
+  },
+  {
+    "group": "Platforms",
+    "items": ["Kubernetes", "Docker", "AWS SageMaker", "Git"]
+  }
+]

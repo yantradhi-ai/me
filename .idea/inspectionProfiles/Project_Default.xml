@@ -1,0 +1,51 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="pymongo-amplidata" />
+          <option value="torch" />
+          <option value="numpy" />
+          <option value="pandas" />
+          <option value="scikit-learn" />
+          <option value="transformers" />
+          <option value="accelerate" />
+          <option value="sentencepiece" />
+          <option value="safetensors" />
+          <option value="tqdm" />
+          <option value="einops" />
+          <option value="pydantic" />
+          <option value="librosa" />
+          <option value="soundfile" />
+          <option value="opencv-python-headless" />
+          <option value="matplotlib" />
+          <option value="protobuf" />
+          <option value="sentence-transformers" />
+          <option value="oci" />
+          <option value="oci-cli" />
+          <option value="fastapi" />
+          <option value="uvicorn" />
+          <option value="cryptography" />
+          <option value="requests" />
+          <option value="torchvision" />
+          <option value="openpyxl" />
+          <option value="openai" />
+          <option value="httpx" />
+          <option value="oci-openai" />
+          <option value="opacus" />
+          <option value="streamlit" />
+          <option value="causal-conv1d" />
+          <option value="mamba-ssm" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyStubPackagesAdvertiser" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="pandas" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

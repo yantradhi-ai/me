@@ -1,0 +1,30 @@
+[
+  {
+    "role": "Cloud Engineer – LIFT – AI",
+    "company": "Oracle",
+    "team": "EMEA Technical Cloud Engineering, LIFT Cloud",
+    "location": "Bengaluru, India",
+    "start": "Jul 2025",
+    "end": "Present",
+    "highlights": [
+      "Design and deliver GenAI solutions that drive Oracle Cloud Infrastructure adoption for enterprise customers across EMEA.",
+      "Built an event-driven, schema-driven document extraction platform (streams + queues, deployable on OKE or VM), evaluated on 37 document layouts across 6 languages.",
+      "Created the AI Test Harness, a benchmarking SDK that scores RAG and SQL endpoints and produces customer, developer and audit reports.",
+      "Engineered a RAGOps framework on OCI with zero LangChain dependency: Oracle vector store, 20 chunking strategies and queue-based workers.",
+      "Since Dec 2026: moving into the Performance Intensive Workloads & HPC vertical, building Slurm-based POCs on OCI."
+    ]
+  },
+  {
+    "role": "Data Analytics Engineer (Data & AI)",
+    "company": "Mindgraph Technologies",
+    "team": "",
+    "location": "Bhubaneswar, India",
+    "start": "May 2023",
+    "end": "Jul 2025",
+    "highlights": [
+      "Led a team of 8 to build InSightAI, a RAG platform over a Snowflake data warehouse using LlamaIndex, deployed on AWS.",
+      "Deployed an embedding model on AWS SageMaker for a telecom retrieval solution.",
+      "Contributed to a privacy-preserving AI framework (federated learning, differential privacy, knowledge distillation, split computing, TEEs) under the IndiaAI Mission for MeitY."
+    ]
+  }
+]

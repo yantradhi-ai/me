@@ -1,0 +1,74 @@
+[
+  {
+    "src": "assets/img/gallery/trip-1.jpg",
+    "caption": "A trip worth remembering",
+    "album": "Trips",
+    "location": "",
+    "date": "2026",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/trip-2.jpg",
+    "caption": "A trip worth remembering",
+    "album": "Trips",
+    "location": "",
+    "date": "2026",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/trip-3.jpg",
+    "caption": "A trip worth remembering",
+    "album": "Trips",
+    "location": "",
+    "date": "2026",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/event-1.jpg",
+    "caption": "Speaking at an event",
+    "album": "Events",
+    "location": "",
+    "date": "2026",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/event-2.jpg",
+    "caption": "Speaking at an event",
+    "album": "Events",
+    "location": "",
+    "date": "2026",
+    "featured": false,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/team-1.jpg",
+    "caption": "Team offsite",
+    "album": "Team",
+    "location": "",
+    "date": "2026",
+    "featured": false,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/trip-4.jpg",
+    "caption": "A trip worth remembering",
+    "album": "Trips",
+    "location": "",
+    "date": "2026",
+    "featured": false,
+    "sample": true
+  },
+  {
+    "src": "assets/img/gallery/team-2.jpg",
+    "caption": "Team offsite",
+    "album": "Team",
+    "location": "",
+    "date": "2026",
+    "featured": false,
+    "sample": true
+  }
+]

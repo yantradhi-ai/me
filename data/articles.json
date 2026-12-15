@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Why we evaluate RAG systems before we ship them",
+    "platform": "LinkedIn",
+    "date": "2026-11-20",
+    "summary": "Replace this with one of your LinkedIn articles: paste the article URL in the admin form.",
+    "url": "",
+    "tags": [
+      "RAG",
+      "Evaluation"
+    ],
+    "featured": false,
+    "sample": true
+  },
+  {
+    "title": "Event-driven document extraction on Oracle Cloud",
+    "platform": "Oracle Blogs",
+    "date": "2026-10-05",
+    "summary": "Replace this with an Oracle blog post you wrote or co-wrote.",
+    "url": "",
+    "tags": [
+      "Document AI",
+      "OCI"
+    ],
+    "featured": false,
+    "sample": true
+  },
+  {
+    "title": "Federated learning with differential privacy, explained simply",
+    "platform": "Medium",
+    "date": "2026-09-12",
+    "summary": "Replace this with one of your Medium posts.",
+    "url": "",
+    "tags": [
+      "Federated learning",
+      "Privacy"
+    ],
+    "featured": false,
+    "sample": true
+  }
+]

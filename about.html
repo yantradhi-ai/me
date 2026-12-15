@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Pradipta Pentha Behera</title>
+  <meta name="description" content="The full story of Pradipta Pentha Behera: career, research, education, awards, skills and interests.">
+  <meta name="theme-color" content="#0E0F0C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About | Pradipta Pentha Behera">
+  <meta property="og:description" content="The full story of Pradipta Pentha Behera: career, research, education, awards, skills and interests.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M10 0h20l-8 12H2z" fill="#C6F24E"/><path d="M18 14h20l-8 14H10z" fill="#C6F24E" opacity=".75"/></svg>
+        <span data-brand-name>Pradipta Behera</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="articles.html">Writing</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="#contact" class="nav-cta">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero wrap">
+      <div>
+        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>About</p>
+        <h1 class="page-title">The whole picture.</h1>
+        <p class="page-sub" id="about-tagline"></p>
+      </div>
+      <div class="page-hero-visual"><div class="portrait" id="about-portrait"><canvas id="about-viz" aria-hidden="true"></canvas></div></div>
+    </section>
+    <nav class="jump wrap" aria-label="On this page">
+      <a href="#story">Story</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#side-quests">Side quests</a>
+    </nav>
+
+    <section class="section wrap" id="story">
+      <div class="about-grid">
+        <h2 class="section-title">Story</h2>
+        <div><div class="bio" id="bio"></div><div class="facts" id="facts"></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience">
+      <h2 class="section-title">Experience</h2>
+      <ol class="rows" id="experience-list"></ol>
+    </section>
+
+    <section class="section wrap" id="education">
+      <div class="two-col">
+        <div><h2 class="section-title">Education</h2><div class="rows" id="education-list"></div></div>
+        <div><h2 class="section-title">Publications</h2><div class="rows" id="publication-list"></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="awards">
+      <h2 class="section-title">Awards &amp; recognition</h2>
+      <div class="rows" id="award-list"></div>
+      <h3 class="minor">Certifications</h3>
+      <div class="rows" id="cert-list"></div>
+    </section>
+
+    <section class="section wrap" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <dl class="skill-grid" id="skills-list"></dl>
+    </section>
+
+    <section class="section wrap" id="side-quests">
+      <h2 class="section-title">Side quests</h2>
+      <div class="quests" id="interest-list"></div>
+    </section>
+  </main>
+  <section class="section wrap contact" id="contact">
+    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>Contact</p>
+    <h2 class="contact-title">Let's build something that scales.</h2>
+    <div class="hero-actions" id="contact-links"></div>
+  </section>
+  <footer class="footer wrap">
+    <span>© <span data-year></span> <span data-full-name>Pradipta Pentha Behera</span></span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#work">Work</a><a href="articles.html">Writing</a><a href="gallery.html">Gallery</a><a href="about.html">About</a>
+    </nav>
+  </footer>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

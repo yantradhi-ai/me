@@ -1,0 +1,335 @@
+# Pages CMS admin forms (https://pagescms.org)
+# Sign in at app.pagescms.org with GitHub, open this repo, and edit everything through forms.
+# Every save is a Git commit -> GitHub Pages redeploys in about a minute.
+
+media:
+  input: assets/img/gallery
+  output: assets/img/gallery
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: ['Document AI', 'RAG', 'LLM Evaluation', 'LLMs', 'Agents', 'Research', 'HPC', 'Classical ML', 'Cloud', 'Other']
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: ['Production', 'In progress', 'Prototype', 'Research', 'Concept', 'Archived']
+      - name: year
+        label: Year
+        type: string
+      - name: featured
+        label: Featured (shown first, highlighted)
+        type: boolean
+      - name: summary
+        label: One-line summary
+        type: text
+      - name: highlights
+        label: Highlights (one per line item)
+        type: string
+        list: true
+      - name: tech
+        label: Tech stack
+        type: string
+        list: true
+      - name: link
+        label: Live / demo URL
+        type: string
+      - name: repo
+        label: Code repository URL
+        type: string
+      - name: article
+        label: Write-up URL (LinkedIn / Medium / blog)
+        type: string
+
+  - name: articles
+    label: Articles
+    type: file
+    path: data/articles.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: platform
+        label: Platform
+        type: select
+        options:
+          values: ['LinkedIn', 'Medium', 'Oracle Blogs', 'Dev.to', 'Substack', 'Personal blog', 'Other']
+      - name: date
+        label: Published on
+        type: date
+      - name: url
+        label: Article URL
+        type: string
+        required: true
+      - name: summary
+        label: One-line summary
+        type: text
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: data/gallery.json
+    list: true
+    fields:
+      - name: src
+        label: Photo
+        type: image
+        required: true
+      - name: caption
+        label: Caption
+        type: string
+      - name: album
+        label: Album (e.g. Trips, Events, Team)
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: date
+        label: Year or date
+        type: string
+      - name: featured
+        label: Show on the home page
+        type: boolean
+
+  - name: awards
+    label: Awards
+    type: file
+    path: data/awards.json
+    list: true
+    fields:
+      - name: title
+        label: Award
+        type: string
+        required: true
+      - name: issuer
+        label: Given by
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: description
+        label: What it was for
+        type: text
+      - name: link
+        label: Link (optional)
+        type: string
+
+  - name: experience
+    label: Experience
+    type: file
+    path: data/experience.json
+    list: true
+    fields:
+      - name: role
+        label: Role
+        type: string
+        required: true
+      - name: company
+        label: Company
+        type: string
+        required: true
+      - name: team
+        label: Team
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: start
+        label: Start (e.g. Jul 2025)
+        type: string
+      - name: end
+        label: End (e.g. Present)
+        type: string
+      - name: highlights
+        label: Highlights
+        type: string
+        list: true
+
+  - name: publications
+    label: Publications
+    type: file
+    path: data/publications.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: venue
+        label: Venue (journal / conference / arXiv)
+        type: string
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: ['Under review', 'Accepted', 'Published', 'Preprint']
+      - name: year
+        label: Year
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+      - name: link
+        label: Link (DOI / arXiv)
+        type: string
+
+  - name: education
+    label: Education
+    type: file
+    path: data/education.json
+    list: true
+    fields:
+      - name: degree
+        label: Degree
+        type: string
+        required: true
+      - name: school
+        label: Institution
+        type: string
+      - name: start
+        label: Start
+        type: string
+      - name: end
+        label: End
+        type: string
+      - name: details
+        label: Details
+        type: text
+
+  - name: skills
+    label: Skills
+    type: file
+    path: data/skills.json
+    list: true
+    fields:
+      - name: group
+        label: Group
+        type: string
+        required: true
+      - name: items
+        label: Skills
+        type: string
+        list: true
+
+  - name: certifications
+    label: Certifications
+    type: file
+    path: data/certifications.json
+    list: true
+    fields:
+      - name: name
+        label: Certification
+        type: string
+        required: true
+      - name: issuer
+        label: Issuer
+        type: string
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: ['Earned', 'In progress']
+      - name: year
+        label: Year
+        type: string
+      - name: link
+        label: Credential URL
+        type: string
+
+  - name: profile
+    label: Profile
+    type: file
+    path: data/profile.json
+    fields:
+      - name: name
+        label: Full name
+        type: string
+      - name: short_name
+        label: Short name
+        type: string
+      - name: title
+        label: Job title (browser tab)
+        type: string
+      - name: eyebrow
+        label: Label above the headline
+        type: string
+      - name: headline
+        label: Big hero headline
+        type: string
+      - name: tagline
+        label: Tagline
+        type: text
+      - name: location
+        label: Location
+        type: string
+      - name: currently
+        label: Currently (shown as a badge; leave empty to hide)
+        type: string
+      - name: about
+        label: Short about (one paragraph)
+        type: text
+      - name: bio_long
+        label: Full story for the About page (blank line between paragraphs)
+        type: text
+      - name: interests
+        label: Side quests (About page)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: note
+            label: One line
+            type: text
+      - name: facts
+        label: Key numbers (About section)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Number
+            type: string
+          - name: label
+            label: Label
+            type: string
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: github
+        label: GitHub URL
+        type: string
+      - name: orcid
+        label: ORCID URL
+        type: string
+      - name: medium
+        label: Medium profile URL
+        type: string
+      - name: resume
+        label: Résumé URL or path (e.g. assets/img/resume.pdf)
+        type: string
+      - name: avatar
+        label: Photo
+        type: image

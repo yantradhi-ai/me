@@ -1,0 +1,55 @@
+name: Add project or article from issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+jobs:
+  add-entry:
+    # Only the repo owner can add entries, and only through the "Add project" / "Add article" forms.
+    # (The title check covers repos where the labels haven't been created yet.)
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'add-project') ||
+       contains(github.event.issue.labels.*.name, 'add-article') ||
+       startsWith(github.event.issue.title, 'Add project:') ||
+       startsWith(github.event.issue.title, 'Add article:')) &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Add the entry to the data files
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: python scripts/add_entry.py
+
+      - name: Commit and push
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Add entry from issue #${ISSUE_NUMBER}" || echo "No changes to commit"
+          git push
+
+      - name: Trigger GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on the next push"
+
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER" --repo "${{ github.repository }}" --comment "Added to the site ✅ It will be live in about a minute."
